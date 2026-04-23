@@ -68,6 +68,7 @@ jobs:
           datadog-ci: true
           protoc: true
           libsasl2: true
+          librdkafka: true
 
       - name: Run tests
         run: |
