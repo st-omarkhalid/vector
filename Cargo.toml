@@ -510,10 +510,12 @@ ntapi = { git = "https://github.com/MSxDOS/ntapi.git", rev = "24fc1e47677fc9f6e3
 [features]
 # Default features for *-unknown-linux-gnu and *-apple-darwin.
 #
-# Note on kafka: rdkafka's `gssapi` feature is intentionally NOT enabled here. Release targets
-# pick it up through the `vendored` feature below. Local dev builds skip it so they don't need
-# `libsasl2-dev` / cyrus-sasl installed, and so rdkafka's build script doesn't link GSSAPI.
-default = ["enable-unix"]
+# Note on kafka: dev builds link against the system's librdkafka via `rdkafka?/dynamic_linking`
+# (install `librdkafka-dev` on Ubuntu or `brew install librdkafka` on macOS). Building librdkafka
+# from source and vendoring its static dependencies (OpenSSL, GSSAPI, libcurl) is reserved for
+# release paths under the `vendored` feature, which is inherited by `default-cmake`, `default-musl`,
+# `default-msvc`, and every `target-*-linux-*` feature.
+default = ["enable-unix", "rdkafka?/dynamic_linking"]
 # Default features for `cargo docs`. We're not using `gssapi` which would require installing libsasl2 in our doc environment.
 docs = ["enable-unix"]
 # Default features for *-unknown-linux-* which make use of `cmake` for dependencies
