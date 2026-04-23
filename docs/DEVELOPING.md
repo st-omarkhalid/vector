@@ -123,7 +123,9 @@ To build Vector on your own host will require a fairly complete development envi
 Loosely, you'll need the following:
 
 - **To build Vector:** Have working Rustup, Protobuf tools, C++/C build tools (LLVM, GCC, or MSVC), Python, and Perl, `make` (the GNU one preferably), `bash`, `cmake`, `GNU coreutils`, and `autotools`.
-  - You may also need to install `libsasl2` if you are compiling with default features or with any `kafka`-related features.
+  - `libsasl2` is required only when building with the `vendored` feature (used by release targets) or
+    when explicitly enabling `rdkafka?/gssapi`. The `default` feature no longer pulls GSSAPI in, so local
+    dev builds (`cargo build`, `make build`) do not need it. If you need GSSAPI/Kerberos SASL support:
     - Installing libsasl2 on Ubuntu
       - Run `sudo apt-get install -y libsasl2-dev`
     - Installing libsasl2 on MacOS
