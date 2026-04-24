@@ -27,11 +27,7 @@ inputs:
   libsasl2:
     required: false
     default: false
-    description: "Install libsasl2." # Required for release builds that enable the `vendored` feature with GSSAPI.
-  librdkafka:
-    required: false
-    default: false
-    description: "Install librdkafka." # Required for dev builds: the `default` feature links against system librdkafka via rdkafka's dynamic_linking.
+    description: "Install libsasl2." # Required to fully build Vector
 
   # prepare.sh - rust
   rust: # rustup module
@@ -253,11 +249,6 @@ runs:
       if: ${{ inputs.libsasl2 == 'true' }}
       shell: bash
       run: sudo apt-get update && sudo apt-get install -y libsasl2-dev
-
-    - name: Install librdkafka
-      if: ${{ inputs.librdkafka == 'true' }}
-      shell: bash
-      run: sudo apt-get update && sudo apt-get install -y librdkafka-dev
 
     - name: Install vdev
       if: ${{ inputs.vdev == 'true' }}

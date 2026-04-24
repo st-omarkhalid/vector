@@ -40,7 +40,6 @@ apt-get install --yes \
     gnuplot \
     jq \
     libclang-dev \
-    librdkafka-dev \
     libsasl2-dev \
     libssl-dev \
     llvm \
